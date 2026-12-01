@@ -41,3 +41,10 @@ CREATE TABLE IF NOT EXISTS championship_invites (
 
 CREATE INDEX IF NOT EXISTS championship_invites_email_idx ON championship_invites (lower(email)) WHERE email IS NOT NULL;
 CREATE INDEX IF NOT EXISTS championship_members_user_idx ON championship_members (user_id);
+
+CREATE TABLE IF NOT EXISTS notification_receipts (
+  user_id text NOT NULL,
+  achievement_id text NOT NULL,
+  read_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, achievement_id)
+);
